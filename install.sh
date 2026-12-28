@@ -46,6 +46,9 @@ fi
 mkdir -p "$DEST"
 rm -rf "$APP"
 ditto "$NEW" "$APP"
+# The release zip is ad-hoc. On this Mac, re-sign so the widgets can load.
+SIGN="$APP/Contents/Resources/eas-bridge/sign_widgets_local.sh"
+[ -f "$SIGN" ] && bash "$SIGN" "$APP" || true
 echo "==> Установлена AAS mail $VER в $APP"
 open "$APP"
 echo "Готово. Пароли вводятся в приложении: Настройки → Аккаунты. Обновления приложение найдёт само."
